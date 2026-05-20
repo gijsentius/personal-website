@@ -1,0 +1,100 @@
+---
+---
+
+<section id="contact">
+  <div class="section reveal">
+    <p class="section-heading">// contact</p>
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+
+    <p class="contact-intro">
+      Open to interesting DevOps and infrastructure challenges. Feel free to reach out via any channel below.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:g.m.entius@gmail.com" class="contact-item">
+        <span class="contact-label">[email]</span>
+        <span class="contact-value">g.m.entius@gmail.com</span>
+      </a>
+      <a href="https://linkedin.com/in/gijs-entius" target="_blank" rel="noopener" class="contact-item">
+        <span class="contact-label">[linkedin]</span>
+        <span class="contact-value">linkedin.com/in/gijs-entius</span>
+      </a>
+      <a href="https://github.com/gijsentius" target="_blank" rel="noopener" class="contact-item">
+        <span class="contact-label">[github]</span>
+        <span class="contact-value">github.com/gijsentius</span>
+      </a>
+      <div class="contact-item no-link">
+        <span class="contact-label">[location]</span>
+        <span class="contact-value">Uithuizermeeden, Netherlands</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #contact {
+    text-align: center;
+  }
+
+  #contact .section-heading {
+    text-align: left;
+  }
+
+  #contact .section-title {
+    text-align: left;
+    margin-bottom: 1rem;
+  }
+
+  .contact-intro {
+    color: var(--color-text-muted);
+    max-width: 520px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 520px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  a.contact-item:hover {
+    border-color: var(--color-accent-blue);
+  }
+
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-accent-blue);
+    flex-shrink: 0;
+    min-width: 90px;
+  }
+
+  .contact-value {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    transition: color 0.2s;
+  }
+
+  a.contact-item:hover .contact-value {
+    color: var(--color-text-primary);
+  }
+
+  .no-link {
+    cursor: default;
+  }
+</style>

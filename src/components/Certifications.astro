@@ -1,0 +1,178 @@
+---
+const certs = [
+  {
+    id: 'cka',
+    name: 'Certified Kubernetes Administrator',
+    abbr: 'CKA',
+    issuer: 'The Linux Foundation / CNCF',
+    description: 'Demonstrates skills and knowledge to be a successful Kubernetes Administrator in industry.',
+  },
+  {
+    id: 'ckad',
+    name: 'Certified Kubernetes Application Developer',
+    abbr: 'CKAD',
+    issuer: 'The Linux Foundation / CNCF',
+    description: 'Certifies that users can design, build and deploy cloud-native applications for Kubernetes.',
+  },
+];
+---
+
+<section id="certifications">
+  <div class="section reveal">
+    <p class="section-heading">// certifications</p>
+    <h2 class="section-title">Kubernetes <span>Certified</span></h2>
+
+    <div class="certs-grid">
+      {certs.map((cert) => (
+        <div class="cert-card" id={cert.id}>
+          <div class="cert-icon" aria-hidden="true">
+            <svg viewBox="0 0 100 115" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,2 97,27 97,88 50,113 3,88 3,27" fill="none" stroke="var(--color-accent-blue)" stroke-width="2" />
+              <!-- Kubernetes wheel spokes -->
+              <circle cx="50" cy="57" r="8" fill="var(--color-accent-blue)" />
+              <line x1="50" y1="49" x2="50" y2="30" stroke="var(--color-accent-blue)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="50" y1="65" x2="50" y2="84" stroke="var(--color-accent-blue)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="43" y1="53" x2="27" y2="43" stroke="var(--color-accent-blue)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="57" y1="61" x2="73" y2="71" stroke="var(--color-accent-blue)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="57" y1="53" x2="73" y2="43" stroke="var(--color-accent-blue)" stroke-width="2.5" stroke-linecap="round" />
+              <line x1="43" y1="61" x2="27" y2="71" stroke="var(--color-accent-blue)" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="50" cy="30" r="4" fill="var(--color-accent-blue)" />
+              <circle cx="50" cy="84" r="4" fill="var(--color-accent-blue)" />
+              <circle cx="27" cy="43" r="4" fill="var(--color-accent-blue)" />
+              <circle cx="73" cy="71" r="4" fill="var(--color-accent-blue)" />
+              <circle cx="73" cy="43" r="4" fill="var(--color-accent-blue)" />
+              <circle cx="27" cy="71" r="4" fill="var(--color-accent-blue)" />
+            </svg>
+          </div>
+
+          <div class="cert-body">
+            <div class="cert-abbr">{cert.abbr}</div>
+            <h3 class="cert-name">{cert.name}</h3>
+            <p class="cert-issuer">{cert.issuer}</p>
+            <p class="cert-description">{cert.description}</p>
+            <div class="cert-status">
+              <span class="status-dot"></span>
+              <span class="status-text">Active Certification</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .certs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .cert-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .cert-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(50, 108, 229, 0.06) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cert-card:hover {
+    border-color: var(--color-accent-blue);
+  }
+
+  .cert-card:hover::before {
+    opacity: 1;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .cert-icon {
+    flex-shrink: 0;
+    width: 64px;
+    height: 74px;
+  }
+
+  .cert-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .cert-abbr {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent-blue);
+    margin-bottom: 0.25rem;
+  }
+
+  .cert-name {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .cert-issuer {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .cert-description {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .cert-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-prompt-green);
+    box-shadow: 0 0 6px var(--color-prompt-green);
+  }
+
+  .status-text {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-prompt-green);
+  }
+
+  @media (max-width: 700px) {
+    .certs-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cert-card {
+      flex-direction: column;
+    }
+  }
+</style>

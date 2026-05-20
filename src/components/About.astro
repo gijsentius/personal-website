@@ -1,0 +1,183 @@
+---
+---
+
+<section id="about">
+  <div class="section reveal">
+    <p class="section-heading">// about</p>
+    <h2 class="section-title">Who I <span>Am</span></h2>
+
+    <div class="about-grid">
+      <div class="about-prose">
+        <p>
+          I'm a DevOps engineer based in Uithuizermeeden, Netherlands, with a strong track record
+          in cloud-native infrastructure, platform engineering, and application modernization.
+          I specialize in making complex systems reliable, automated, and production-ready.
+        </p>
+        <p>
+          At DUO, I've worked across three teams — migrating legacy monoliths to microservices,
+          guiding teams through cloud migrations, and running the Linux and OpenShift platform that
+          the entire organization depends on. Through my own company Automatrix, I help clients
+          improve their cloud infrastructure and achieve compliance goals.
+        </p>
+        <p>
+          I hold both the CKA and CKAD certifications and have a deep passion for Kubernetes
+          — from production OpenShift clusters at work to the RKE2 cluster running in my homelab.
+        </p>
+        <p>
+          When I'm not in the terminal, I'm usually doing renovation work on my house — the same
+          engineering mindset, different tools.
+        </p>
+
+        <div class="about-links">
+          <a href="https://linkedin.com/in/gijs-entius" target="_blank" rel="noopener" class="about-link">
+            <span class="link-label">[linkedin]</span>
+          </a>
+          <a href="https://github.com/gijsentius" target="_blank" rel="noopener" class="about-link">
+            <span class="link-label">[github]</span>
+          </a>
+          <a href="mailto:g.m.entius@gmail.com" class="about-link">
+            <span class="link-label">[email]</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="terminal-card" aria-label="System info">
+        <div class="tc-line">
+          <span class="tc-prompt">$</span>
+          <span class="tc-cmd">whoami</span>
+        </div>
+        <div class="tc-output">gijs entius</div>
+
+        <div class="tc-line">
+          <span class="tc-prompt">$</span>
+          <span class="tc-cmd">cat role.txt</span>
+        </div>
+        <div class="tc-output">DevOps Engineer / Software Engineer</div>
+
+        <div class="tc-line">
+          <span class="tc-prompt">$</span>
+          <span class="tc-cmd">uptime</span>
+        </div>
+        <div class="tc-output">5+ years cloud-native infrastructure</div>
+
+        <div class="tc-line">
+          <span class="tc-prompt">$</span>
+          <span class="tc-cmd">hostname</span>
+        </div>
+        <div class="tc-output">Uithuizermeeden, Netherlands</div>
+
+        <div class="tc-line">
+          <span class="tc-prompt">$</span>
+          <span class="tc-cmd">kubectl get nodes --field-selector status.phase=Running</span>
+        </div>
+        <div class="tc-output">
+          homelab-rke2: <span class="tc-green">Running</span><br />
+          work-openshift: <span class="tc-green">Running</span>
+        </div>
+
+        <div class="tc-line">
+          <span class="tc-prompt">$</span>
+          <span class="tc-cmd">ls ~/certifications/</span>
+        </div>
+        <div class="tc-output">
+          <span class="tc-blue">CKA</span>&nbsp;&nbsp;<span class="tc-blue">CKAD</span>
+        </div>
+
+        <div class="tc-line tc-cursor-line">
+          <span class="tc-prompt">$</span>
+          <span class="tc-cursor">█</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #about {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-prose p {
+    color: var(--color-text-muted);
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  .about-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .about-link {
+    text-decoration: none;
+  }
+
+  .link-label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-accent-blue);
+    transition: opacity 0.2s;
+  }
+
+  .about-link:hover .link-label {
+    opacity: 0.7;
+  }
+
+  /* Terminal card */
+  .terminal-card {
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 2;
+  }
+
+  .tc-line {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .tc-prompt {
+    color: var(--color-prompt-green);
+    flex-shrink: 0;
+  }
+
+  .tc-cmd {
+    color: var(--color-text-primary);
+  }
+
+  .tc-output {
+    color: var(--color-text-muted);
+    padding-left: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .tc-green { color: var(--color-prompt-green); }
+  .tc-blue  { color: var(--color-accent-blue); }
+
+  .tc-cursor {
+    color: var(--color-prompt-green);
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

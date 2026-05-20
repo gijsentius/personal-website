@@ -1,0 +1,129 @@
+---
+import { education } from '../data/education';
+---
+
+<section id="education">
+  <div class="section reveal">
+    <p class="section-heading">// education</p>
+    <h2 class="section-title">Academic <span>Background</span></h2>
+
+    <div class="edu-grid">
+      {education.map((entry) => (
+        <div class="edu-card card">
+          <div class="edu-header">
+            <div class="edu-meta">
+              <span class="edu-institution">{entry.institution}</span>
+              {entry.inProgress && <span class="in-progress-badge">in progress</span>}
+              {entry.grade && <span class="grade-badge">GPA {entry.grade}</span>}
+            </div>
+            <span class="edu-period">{entry.period}</span>
+          </div>
+
+          <h3 class="edu-degree">{entry.degree} — {entry.field}</h3>
+
+          {entry.courses && (
+            <div class="edu-courses">
+              <span class="courses-label">Courses:</span>
+              <div class="courses-pills">
+                {entry.courses.map((course) => (
+                  <span class="pill">{course}</span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .edu-card {
+    border-left: 3px solid var(--color-accent-blue);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .edu-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .edu-institution {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .edu-period {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .in-progress-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.45rem;
+    background-color: rgba(50, 108, 229, 0.15);
+    color: var(--color-accent-blue);
+    border: 1px solid rgba(50, 108, 229, 0.3);
+    border-radius: 3px;
+  }
+
+  .grade-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.45rem;
+    background-color: rgba(63, 185, 80, 0.15);
+    color: var(--color-prompt-green);
+    border: 1px solid rgba(63, 185, 80, 0.3);
+    border-radius: 3px;
+  }
+
+  .edu-degree {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .edu-courses {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .courses-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .courses-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+</style>

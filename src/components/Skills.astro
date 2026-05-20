@@ -1,0 +1,127 @@
+---
+import { skillGroups, languages } from '../data/skills';
+---
+
+<section id="skills">
+  <div class="section reveal">
+    <p class="section-heading">// skills</p>
+    <h2 class="section-title">Tech <span>Stack</span></h2>
+
+    <div class="skills-grid">
+      {skillGroups.map((group) => (
+        <div class="skill-card card">
+          <h3 class="skill-category">{group.category}</h3>
+          <div class="skill-pills">
+            {group.skills.map((skill) => (
+              <span class="pill">{skill.name}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="languages-section">
+      <h3 class="lang-title">Proficiency</h3>
+      <div class="lang-grid">
+        {languages.map((lang) => (
+          <div class="lang-row">
+            <span class="lang-name">{lang.name}</span>
+            <div class="lang-dots" aria-label={`${lang.proficiency} out of 5`}>
+              {Array.from({ length: 5 }, (_, i) => (
+                <span
+                  class:list={['dot', { filled: i < lang.proficiency, half: i === Math.floor(lang.proficiency) && lang.proficiency % 1 !== 0 }]}
+                />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .skill-card {
+    border-left: 3px solid var(--color-accent-blue);
+  }
+
+  .skill-category {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* Languages */
+  .lang-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+  }
+
+  .lang-name {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-text-primary);
+    flex: 1;
+  }
+
+  .lang-dots {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    background-color: transparent;
+  }
+
+  .dot.filled {
+    background-color: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+  }
+
+  .dot.half {
+    background: linear-gradient(90deg, var(--color-accent-blue) 50%, transparent 50%);
+    border-color: var(--color-accent-blue);
+  }
+</style>

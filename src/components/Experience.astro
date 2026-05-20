@@ -1,0 +1,208 @@
+---
+import { experience } from '../data/experience';
+---
+
+<section id="experience">
+  <div class="section reveal">
+    <p class="section-heading">// experience</p>
+    <h2 class="section-title">Work <span>History</span></h2>
+
+    <div class="timeline">
+      {experience.map((entry, i) => (
+        <div class="timeline-entry">
+          <div class="timeline-node">
+            <div class="hex-node">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="12,1 22,6.5 22,17.5 12,23 2,17.5 2,6.5" fill="var(--color-accent-blue)" />
+              </svg>
+            </div>
+            {i < experience.length - 1 && <div class="timeline-line" />}
+          </div>
+
+          <div class="timeline-content card">
+            <div class="entry-header">
+              <div class="entry-meta">
+                <span class="entry-company">{entry.company}</span>
+                <span class="entry-sep"> / </span>
+                <span class="entry-team">{entry.team}</span>
+              </div>
+              <div class="entry-period">
+                {entry.current && <span class="current-badge">current</span>}
+                <span class="period-text">{entry.period}</span>
+              </div>
+            </div>
+            <h3 class="entry-role">{entry.role}</h3>
+
+            <ul class="entry-bullets">
+              {entry.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+
+            <div class="entry-stack">
+              {entry.stack.map((tech) => (
+                <span class="pill">{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  #experience {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .timeline-entry {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .timeline-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.25rem;
+  }
+
+  .hex-node {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .hex-node svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .timeline-line {
+    width: 2px;
+    flex: 1;
+    background-color: var(--color-border);
+    margin-top: 4px;
+    min-height: 2rem;
+  }
+
+  /* Entry card */
+  .timeline-content {
+    margin-bottom: 0;
+  }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+    flex-wrap: wrap;
+  }
+
+  .entry-meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .entry-sep {
+    color: var(--color-border);
+  }
+
+  .entry-team {
+    color: var(--color-accent-blue);
+  }
+
+  .entry-period {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  .period-text {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+  }
+
+  .current-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.45rem;
+    background-color: rgba(63, 185, 80, 0.15);
+    color: var(--color-prompt-green);
+    border: 1px solid rgba(63, 185, 80, 0.3);
+    border-radius: 3px;
+  }
+
+  .entry-role {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .entry-bullets {
+    list-style: none;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .entry-bullets li {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .entry-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent-blue);
+  }
+
+  .entry-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  @media (max-width: 600px) {
+    .timeline-entry {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline-node {
+      flex-direction: row;
+      padding-top: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-line {
+      display: none;
+    }
+
+    .entry-header {
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+---
+
+<section id="interests">
+  <div class="section reveal">
+    <p class="section-heading">// interests</p>
+    <h2 class="section-title">Beyond the <span>Terminal</span></h2>
+
+    <div class="interests-grid">
+      <div class="interest-card card">
+        <div class="interest-icon" aria-hidden="true">
+          <span class="icon-label">&gt; /tech</span>
+        </div>
+        <h3 class="interest-title">Technical</h3>
+        <ul class="interest-list">
+          <li>Running a self-hosted RKE2 Kubernetes cluster in my homelab — a sandbox for testing new tooling before it goes to production</li>
+          <li>VM automation with Ansible on Proxmox</li>
+          <li>Attending KubeCon, PyGrunn, and local Kubernetes meetups</li>
+          <li>Experimenting with new open-source tools in the cloud-native ecosystem</li>
+          <li>Python scripting and automation</li>
+        </ul>
+      </div>
+
+      <div class="interest-card card amber">
+        <div class="interest-icon amber-icon" aria-hidden="true">
+          <span class="icon-label amber-label">&gt; /build</span>
+        </div>
+        <h3 class="interest-title">Hands-On</h3>
+        <ul class="interest-list">
+          <li>Renovation and DIY work on my own house in Uithuizermeeden</li>
+          <li>When not in the terminal, found with power tools</li>
+          <li>The same systematic, problem-solving mindset — different materials</li>
+        </ul>
+        <p class="interest-note">
+          Engineering is engineering, whether it's orchestrating containers or laying tile.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .interests-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .interest-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .interest-card.amber {
+    border-left: 3px solid var(--color-accent-amber);
+  }
+
+  .interest-icon {
+    display: inline-block;
+  }
+
+  .icon-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-prompt-green);
+  }
+
+  .amber-label {
+    color: var(--color-accent-amber);
+  }
+
+  .interest-title {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .interest-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .interest-list li {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .interest-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent-blue);
+  }
+
+  .amber .interest-list li::before {
+    color: var(--color-accent-amber);
+  }
+
+  .interest-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 700px) {
+    .interests-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
